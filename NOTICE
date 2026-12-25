@@ -39,9 +39,10 @@ Copyright 2026 沙漏 Hourglass 项目贡献者
 版权归各自权利人所有、沿用各自的开源许可证（Apache-2.0 / MIT / LGPL 等），
 不因本产品的非商业许可而改变；清单见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
+本项目仅以自托管方式提供使用，不对外分发源码或构建产物。
 其中 **MySQL Connector/J 为 GPL-2.0 + Oracle FOSS Exception**：
 该例外通常要求与之组合的应用采用其认可的开源许可证，本产品为非商业源码可用许可，
-可能不在例外范围内，正式对外分发前须按 THIRD-PARTY-NOTICES.md 的说明处理。
+可能不在例外范围内；如再分发构建产物，请按 THIRD-PARTY-NOTICES.md 的说明确认并满足相关许可要求。
 
 ## AI 能力
 
