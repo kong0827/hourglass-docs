@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沙漏 · 用户旅程</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #F7F8FA; }
+</style>
+</head>
+<body>
+<div id="hg-journey">
+  <style>
+    #hg-journey {
+      --surface: #FFFFFF;
+      --surface-sunken: #F2F4F7;
+      --border: #E4E7EC;
+      --text: #101828;
+      --text-2: #475467;
+      --text-3: #667085;
+      --primary: #2563EB;
+      --primary-soft: #EFF4FF;
+      --primary-border: #BFD3FE;
+      --primary-fg: #1D4ED8;
+      --plum: #7A5AF8;
+      --plum-soft: #F4F3FF;
+      --plum-border: #D9D6FE;
+      --plum-fg: #5925DC;
+      --success: #12B76A;
+      --success-soft: #ECFDF3;
+      --success-border: #A6F4C5;
+      --success-fg: #067647;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: #F7F8FA;
+      padding: 48px 56px 52px;
+      width: 1680px;
+      margin: 0 auto;
+      color: var(--text);
+    }
+    #hg-journey * { box-sizing: border-box; margin: 0; }
+
+    .uj-head { text-align: center; margin-bottom: 30px; }
+    .uj-brand { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .uj-logo {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-fg) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 22px; font-weight: 700;
+      box-shadow: 0 4px 10px -2px rgba(37, 99, 235, 0.28);
+    }
+    .uj-title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+    .uj-title span { font-size: 18px; font-weight: 500; color: var(--text-3); margin-left: 10px; letter-spacing: 0; }
+    .uj-sub { font-size: 17px; color: var(--text-2); line-height: 1.6; }
+
+    .uj-lane { margin-bottom: 26px; }
+    .uj-lane-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .uj-role {
+      font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+      background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-fg);
+      white-space: nowrap;
+    }
+    .uj-lane.manager .uj-role { background: var(--plum-soft); border-color: var(--plum-border); color: var(--plum-fg); }
+    .uj-quote { font-size: 14px; color: var(--text-3); }
+
+    .uj-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .uj-step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .uj-when { font-size: 12px; color: var(--text-3); font-weight: 600; letter-spacing: 0.02em; }
+    .uj-what { font-size: 16px; font-weight: 700; }
+    .uj-how { font-size: 13px; line-height: 1.55; color: var(--text-2); }
+    .uj-chip {
+      align-self: flex-start; margin-top: 2px;
+      font-size: 11.5px; line-height: 1; padding: 7px 11px; border-radius: 999px;
+      background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-fg);
+      white-space: nowrap;
+    }
+    .uj-lane.manager .uj-chip { background: var(--plum-soft); border-color: var(--plum-border); color: var(--plum-fg); }
+
+    .uj-bridge {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 13px; color: var(--text-3); margin: -4px 0 18px;
+    }
+    .uj-bridge::before, .uj-bridge::after {
+      content: ""; height: 1px; width: 120px; background: var(--border);
+    }
+
+    .uj-merge {
+      background: var(--success-soft); border: 1px solid var(--success-border);
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    .uj-merge-title { font-size: 16px; font-weight: 700; color: var(--success-fg); margin-bottom: 8px; }
+    .uj-merge-desc { font-size: 13.5px; color: #05603A; line-height: 1.6; margin-bottom: 14px; }
+    .uj-merge-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .uj-merge-chip {
+      font-size: 12.5px; line-height: 1; padding: 8px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--success-border); color: var(--success-fg);
+      font-weight: 600; white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      #hg-journey { width: 100%; padding: 28px 20px; }
+      .uj-steps { grid-template-columns: 1fr; }
+      .uj-bridge::before, .uj-bridge::after { width: 40px; }
+    }
+  </style>
+
+  <div class="uj-head">
+    <div class="uj-brand">
+      <div class="uj-logo">⏳</div>
+      <div class="uj-title">沙漏 <span>Hourglass</span></div>
+    </div>
+    <div class="uj-sub">用户旅程 · 成员与管理者，一条交付主线 · 日常记录关联投入，发布由人工确认</div>
+  </div>
+
+  <div class="uj-lane member">
+    <div class="uj-lane-head">
+      <span class="uj-role">成员 · 开发 / 测试 / 评审</span>
+      <span class="uj-quote">「待办按角色归位，少重复整理，做完核对记录」</span>
+    </div>
+    <div class="uj-steps" style="grid-template-columns: repeat(7, 1fr);">
+      <div class="uj-step">
+        <div class="uj-when">每天开始</div>
+        <div class="uj-what">打开「我的工作」</div>
+        <div class="uj-how">待我处理按角色汇总开发、测试、待我执行的测试计划与待我评审的需求；我发起的、我关注的分开看。工作项跨空间，个人风险快照：逾期 / 7 天内到期 / 被阻塞。</div>
+        <span class="uj-chip">我的工作 · 多角色待办与个人风险</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">开始干活</div>
+        <div class="uj-what">拖进「进行中」</div>
+        <div class="uj-how">切任务停旧开新；按工作日（周末不计）计时，个人时段默认 9–18、日额度默认 8h，均可配。</div>
+        <span class="uj-chip">工作项 · 自动计时</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">做完开发</div>
+        <div class="uj-what">提测并挂分支</div>
+        <div class="uj-how">分支从开发中转到待测试，工作项记录测试起止日期；仓库绑定后可只读同步远端分支，待确认项人工核对。</div>
+        <span class="uj-chip">分支 · 提测流转与仓库同步</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">做完</div>
+        <div class="uj-what">拖进「已完成」</div>
+        <div class="uj-how">停表并自动接力原列的下一个任务，工时随动作落到事实表。</div>
+        <span class="uj-chip">接力机制</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">补特殊情况</div>
+        <div class="uj-what">手工补记 / 作废</div>
+        <div class="uj-how">忘计时可补，单条 1min–24h，不按自动计时规则裁剪；无效记录可作废，统计重算后需核对。</div>
+        <span class="uj-chip">工时补记 · 作废重算</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">遇到不再做</div>
+        <div class="uj-what">取消归档工作项</div>
+        <div class="uj-how">任意非终态列可取消（原因必填），归入「已取消」；需要时按原因逐条恢复到取消前所在列。</div>
+        <span class="uj-chip">已取消 · 取消与恢复</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">每周收尾</div>
+        <div class="uj-what">确认周回顾</div>
+        <div class="uj-how">个人口径：只统计我负责的工作项——完成、按期率、延期、逾期与进行中；AI 可起周报草稿。</div>
+        <span class="uj-chip">周回顾 · AI 草稿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="uj-bridge">成员的每次操作自动留痕，成为管理视角的数据来源</div>
+
+  <div class="uj-lane manager">
+    <div class="uj-lane-head">
+      <span class="uj-role">管理者 · 全局视角</span>
+      <span class="uj-quote">「集中看进展与风险，再和负责人核对」</span>
+    </div>
+    <div class="uj-steps">
+      <div class="uj-step">
+        <div class="uj-when">看全局</div>
+        <div class="uj-what">项目 · 全局健康度</div>
+        <div class="uj-how">全部项目的健康度、逾期与本周投入，可下钻到项目驾驶舱。</div>
+        <span class="uj-chip">项目 · 全局健康度</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">定优先级</div>
+        <div class="uj-what">需求池评审排期</div>
+        <div class="uj-how">WSJF 自动打分排序；可指派评审人或由项目可写成员认领，评审流转全程留痕；关闭的需求归档，可按阶段恢复或重开。</div>
+        <span class="uj-chip">需求池 · 评审人 / WSJF</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">盯节奏</div>
+        <div class="uj-what">工作项甘特与成员负载</div>
+        <div class="uj-how">依赖、关键路径、基线偏差；跨项目看忙闲与本周计时。</div>
+        <span class="uj-chip">工作项 · 成员负载</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">抓风险</div>
+        <div class="uj-what">逾期与阻塞</div>
+        <div class="uj-how">集中处理逾期、阻塞、停滞工作项，站内一键催办。</div>
+        <span class="uj-chip">逾期与阻塞</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">管发布</div>
+        <div class="uj-what">发布计划 → 实际记录</div>
+        <div class="uj-how">预览后人工确认环境与范围，核对必测用例，留历史快照；发布准备可推送负责人逐项确认并收集回执，T-7/3/1/0 自动提醒；不执行部署、不独立验 SHA、不提供客户签认。</div>
+        <span class="uj-chip">版本 · 发布计划 / 发布准备</span>
+      </div>
+      <div class="uj-step">
+        <div class="uj-when">回顾与复盘</div>
+        <div class="uj-what">报表与流程体检</div>
+        <div class="uj-how">燃尽、速度、一次通过率、估时准确度，共用一套周期口径；投入结构按年度 / 季度盘点人力与工时，并按产品 / 设计、开发、测试三段拆分。</div>
+        <span class="uj-chip">报表 · 流程体检与三段投入</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="uj-merge">
+    <div class="uj-merge-title">两条旅程在「同一套数据」上交汇</div>
+    <div class="uj-merge-desc">减少重复整理，不替代沟通：记录需核对、异常需校正、发布需人工确认。当前统计与历史快照分开看，工时用于解释投入，非财务结算。</div>
+    <div class="uj-merge-chips">
+      <span class="uj-merge-chip">共享来源 · 各有口径</span>
+      <span class="uj-merge-chip">记录需核对</span>
+      <span class="uj-merge-chip">按对象查明细</span>
+      <span class="uj-merge-chip">发布需确认 · 维护有责任人</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
